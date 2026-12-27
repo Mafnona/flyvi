@@ -1,0 +1,636 @@
+<!doctype html><html lang="en" style="--font-3515b8fa-803c-4b7b-a30b-6f6d18d54593: Noto Sans; --font-9fc81e0d-f49b-49d2-ad1d-d013e541a146: Noto Sans; --font-a44e53ed-ef58-4c2c-a7c5-d2e9600ee859: Noto Sans; --font-57e62aa9-6553-43d4-b345-b5a4fd4884fc: Noto Sans; --font-33088e0a-3397-4571-8dd1-a991dc127210: Noto Sans; --font-fa6ab28f-f9fd-438e-961e-89318e00ef0a: Noto Sans; --font-9124bb26-5b75-429e-b8b9-37217473c214: Noto Sans; --font-85567421-65cd-4df1-ad3f-df9b5138a1fe: Noto Sans; --font-0c052584-b8da-478b-9f49-2235de8cbe3b: Noto Sans; --font-22d42b10-00ab-4087-ab97-cd4d0fa4c3e4: Noto Sans; --font-326199d0-81be-4f08-8659-1a2b0b04e1ed: Noto Sans; --font-669f34ec-803a-403a-9921-145c7cf74571: Noto Sans; --font-f30db0c8-a15b-473d-a02e-3dd02adfc7ce: Noto Sans; --font-9e71374c-5ee0-4e02-a3e5-a44700798103: Noto Sans; --font-a7fcaee1-3a12-493e-b9fb-05bea95c960a: Noto Sans; --font-5ee4ad26-56f3-4e7b-a2b7-9133a0cf5551: Noto Sans; --font-6d555a28-ed9c-44bd-83e7-75056f3a2868: Noto Sans; --font-f7ab0578-7343-4d99-9af7-ef0c49479fba: Noto Sans; --font-ce1d78e9-a2fb-4db4-9707-c9c9866c31c6: Noto Sans; --font-0dffa76f-b6e1-40e6-828a-dc575e541b73: Noto Sans; --font-0aa1dd7b-f57f-4430-a52b-bcfc33b0381e: Noto Sans; --font-1686f7eb-fef8-414e-92ef-4473c442be86: Noto Sans; --font-ce6d5959-8192-47d0-9206-a91640a4dcbd: Noto Sans; --font-0cd2d422-e580-4189-be10-6decfdb368da: Noto Sans; --font-513a55bf-630a-42dd-bb4f-229b60e0304f: Noto Sans;"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    
+    
+    <style>
+      *, *:before, *:after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-rendering: geometricprecision !important;
+      }
+      .backgroundWrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      .background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+      .background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .framesGrid {
+        display: flex;
+        flex-flow: row wrap;
+        gap: 10px;
+      }
+      .frame {
+        position: relative;
+        /* overflow: hidden; */
+      }
+      .framePrev {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1 !important;
+        transform: translate(0, 0);
+      }
+      .permanentAnimWrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      .frameTransition {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 100 !important;
+        transform: translate(0, 0);
+      }
+
+      .overlayWrapper {
+        position: absolute;
+        top: 0%;
+        left: 0%;
+        right: 0%;
+        bottom: 0%;
+        z-index: 200;
+      }
+
+      .media {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+      }
+      .media-background {
+        top: 0px;
+        left: 0px;
+      }
+      .media svg {
+        width: 100%;
+        height: 100%;
+      }
+      .media.media-element {
+        object-fit: contain;
+      }
+      .mediaWrapper {
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cropped {
+        overflow: hidden !important;
+      }
+      .mediaWrapperImage {
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mediaWrapperImageClip {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .photo-dash-stroke {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .vignette {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+      }
+      .table-row {
+        width: 100%;
+        max-width: 100%;
+      }
+      .table-text {
+        text-align: center;
+        white-space: normal;
+        word-wrap: break-word;
+        width: 100%;
+        overflow-wrap: break-word;
+      }
+      .table-text p, span {
+        margin-bottom: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+      .frameWrapper {
+        position: relative;
+      }
+      .flyvi-watermark-canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+      }
+      .flyvi-watermark-logo {
+        position: absolute;
+        right: 3%;
+        bottom: 3%;
+        user-select: none;
+        width: 30%;
+        opacity: 0.6;
+        background: rgba(0,0,0,0.2);
+        padding: 2%;
+        border-radius: 1rem;
+      }
+      .wrapper-mask {
+        transform-origin: 0 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        /* for editor compatibility with ff fix */
+        border: 0.009px solid transparent;
+      }
+      .wrapper-mask img {
+        opacity: 1 !important;
+      }
+      .sticker-wrapper {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+      .sticker-shadow1 {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        position: absolute;
+        bottom: -23px;
+        left: 0px;
+        z-index: -90;
+      }
+      .sticker-shadow1 svg {
+        min-width: 113%;
+      }
+      .figure-svg svg {
+        overflow: visible !important;
+      }
+      .sticker-shadow {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .sticker-text p {
+        margin: 0px 5%;
+      }
+      .flyvi-render-decor_mask {
+        position: absolute;
+        user-select: none;
+        pointer-events: none;
+        object-fit: cover;
+      }
+      .flyvi-watermark-logo > img {
+        width: 100%;
+      }
+      .font-editor-container p {
+        margin-bottom: 0;
+        font-synthesis: weight style;
+        /* width: 100%; */
+      }
+      .font-editor-container span[style*="text-decoration: line-through;"] div {
+        text-decoration: line-through;
+      }
+      .font-editor-container span[style*="text-decoration: underline;"] div {
+        text-decoration: underline;
+      }
+      .flyvi-text span[style*="-webkit-background-clip: text"] {
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        padding: 0 0.5em;
+        margin: 0 -0.5em;
+      }
+      .flyvi-text {
+        counter-reset: list 0;
+      }
+      .flyvi-text p:not([style*="list-style-type: none;"]) {
+        counter-reset: list 0;
+      }
+      .flyvi-text p[style*="list-style-type: none;"] {
+        counter-increment: list;
+      }
+      .flyvi-text p[style*="list-style-type: none;"]::before{
+        position: absolute;
+        left: 10px;
+        letter-spacing: 0;
+        content: counter(list) ". ";
+      }
+      .flyvi-text p[style*="list-style-type: decimal;"]::marker {
+        width: 1.7em;
+        content: counter(list) ". ";
+      }
+      /* "; " в начале обязательно: иначе селектор-подстрока ловит и "-webkit-text-fill-color: transparent"
+         (градиентный текст) и делает линии подчёркивания/зачёркивания прозрачными */
+      .flyvi-text[style*="; color: transparent"] span{
+        color: transparent!important;
+      }
+
+      @supports (font-synthesis-weight: none) {
+        .synthetic-bold-stroke {
+          font-synthesis-weight: none;
+          -webkit-text-stroke-width: calc(var(--export-text-stroke-width, 0px) + 1em / 32);
+        }
+      }
+
+      .flyvi-sticker {
+        counter-reset: list 0;
+        text-align: center;
+        white-space: normal;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: auto 0;
+      }
+      .flyvi-figure {
+        counter-reset: list 0;
+        text-align: center;
+        white-space: normal;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .flyvi-sticker p {
+        margin: 0px 5%;
+      }
+      .flyvi-sticker p:not([style*="list-style-type: none;"]) {
+        counter-reset: list 0;
+      }
+      .flyvi-sticker p[style*="list-style-type: none;"] {
+        counter-increment: list;
+      }
+      .flyvi-sticker p[style*="list-style-type: none;"]::before{
+        position: absolute;
+        left: calc(10px * var(--export-scale, 1));
+        letter-spacing: 0;
+        content: counter(list) ". ";
+      }
+      .flyvi-sticker .numbered[style*="margin-left: 1.7em"]::before {
+        left: 0.5em;
+      }
+      .flyvi-sticker p[style*="list-style-type: decimal;"]::marker {
+        width: 1.7em;
+        content: counter(list) ". ";
+      }
+      .flyvi-sticker[style*="; color: transparent"] span{
+        color: transparent!important;
+      }
+
+
+      .animation__spanParent{
+        -webkit-background-clip: text!important;
+      }
+
+      .animation__charWrapper{
+        background-color: inherit;
+      }
+
+      .flyvi-render-decor_drawing {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .table-decor {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        table-layout: auto;
+      }
+      .table-data {
+        position: relative;
+        vertical-align: middle;
+      }
+      .numbered[style*="margin-left: 1.7em"] {
+        display: block;
+        counter-increment: section;
+      }
+      .numbered[style*="margin-left: 1.7em"]::before {
+        content: counter(section) ". ";
+        position: absolute;
+        left: calc(20px * var(--export-scale, 1) + var(--list-marker-shift, 0px));
+        letter-spacing: 0;
+      }
+      .infographic-value {
+        font-family: sans-serif;
+        /* transform: none !important; */
+      }
+      .line-svg {
+        display: block;
+        position: absolute;
+        min-height: 1px;
+        min-width: 1px;
+        overflow: visible;
+      }
+      .flyvi-render-decor_figure svg {
+        overflow: visible !important;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+      .path-wrapper {
+        display: flex;
+        min-width: 100%;
+        min-height: 100%;
+        top: 0px;
+        left: 0px;
+      }
+
+
+      .figure-square p {margin: 0px 5%;}
+      .figure-heart p {margin: 0px 15%;}
+      .figure-rounded-square p {margin: 0px 5%;}
+      .figure-star1 p {margin: 0px 29%;}
+      .figure-star2 p {margin: 0px 28%;}
+      .figure-star3 p {margin: 0px 23%;}
+      .figure-arrows p {margin: 0px 20%;}
+      .figure-arrow-left p {margin: 0px 20%;}
+      .figure-arrow-right p {margin: 0px 20%;}
+      .figure-arrow-top p {margin: 0px 28%;}
+      .figure-arrow-bottom p {margin: 0px 28%;}
+      .figure-pentagon p {margin: 0px 23%;}
+      .figure-rect1 p {margin: 0px 24%;}
+      .figure-rect2 p {margin: 0px 24%;}
+      .figure-rect3 p {margin: 0px 20%;}
+      .figure-rect4 p {margin: 0px 12%;}
+      .figure-octagon p {margin: 0px 20%;}
+      .figure-octagon1 p {margin: 0px 20%;}
+      .figure-octagon2 p {margin: 0px 20%;}
+      .figure-hexagon p {margin: 0px 20%;}
+      .figure-rev-hexagon p {margin: 0px 20%;}
+      .figure-rhombus p {margin: 0px 24%;}
+      .figure-circle p {margin: 0px 19%;}
+      .figure-triangle {margin-top: 30%}
+      .figure-triangle1 {margin-bottom: 30%}
+      .figure-triangle p {margin: 0px 27%;}
+      .figure-triangle1 p {margin: 0px 27%;}
+      .figure-polygon p {margin: 0px 19%;}
+      .figure-polygon1 p {margin: 0px 19%;}
+      .figure-polygon2 p {margin: 0px 19%;}
+      .figure-polygon3 p {margin: 0px 19%;}
+      .figure-polygon4 {margin-bottom: 15%;}
+      .figure-polygon4 p {margin: 0px 5%;}
+      .figure-polygon5 {margin-bottom: 18%;}
+      .figure-polygon5 p {margin: 0px 5%;}
+      .figure-polygon6 p {margin: 0px 5%;}
+      .figure-polygon7 p {margin: 0px 18%;}
+      .figure-polygon8 {margin-bottom: 20%;}
+      .figure-polygon8 p {margin: 0px 5%;}
+      .figure-polygon9 {margin-top: 20%;}
+      .figure-polygon9 p {margin: 0px 5%;}
+      .figure-pointer p {margin: 0px 22%;}
+      .figure-dialog {margin-bottom: 20%;}
+      .figure-dialog p {margin: 0px 5%;}
+      .figure-dialog1 {margin-bottom: 10%;}
+      .figure-dialog1 p {margin: 0px 10%;}
+      .figure-cloud p {margin: 0px 21%;}
+      .figure-cross p {margin: 0px 5%;}
+      .figure-cross1 p {margin: 0px 30%;}
+      .figure-rectangle p {margin: 0px 23%;}
+      .figure-rectangle1 p {margin: 0px 23%;}
+      .figure-trapezoid p {margin: 0px 25%;}
+      .figure-trapezoid1 p {margin: 0px 25%;}
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .mainFrame {
+        overflow: hidden;
+      }
+
+      #fpsDot {
+        z-index: 600;
+        min-width: 50px;
+        max-height: 100px;
+        height: 100%;
+        bottom: 0;
+        font-size: 80px;
+        font-weight: 700;
+        position: absolute;
+        overflow: hidden;
+        transition: all 0.1s linear;
+        background-color: #ffffff;
+      }
+      #fpsDot1 {
+        z-index: 500;
+        width: 80px;
+        height: 500px;
+        top: 100%;
+        font-size: 80px;
+        font-weight: 700;
+        position: absolute;
+        overflow: hidden;
+        transition: all 0.1s linear;
+      }
+    </style>
+<style>@font-face { src: url("assets/37dd6245196d730f9c082e61368680c0.woff2");
+    font-family: 'Corvetta';
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+</style><style>/* This stylesheet generated by Transfonter (https://transfonter.org) on February 25, 2018 4:00 PM */
+
+
+
+
+
+
+
+@font-face { src: url("assets/94dac78eee406a8c8f0406b69b85ac2b.woff");
+    font-family: 'Roboto';
+    font-weight: normal;
+    font-style: normal;
+  ascent-override: 95.0195%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style></head>
+<body>
+  <div id="app"><div class="framesGrid"><div id="mainFrame" class="frameWrapper" style="width: 1920px; height: 1080px;"><div class="frame" style="width: 1920px; height: 1080px; overflow: hidden; border-radius: 0px;" data-flyvi-page="1"> <div class="frameTransition" style="width: 1920px; height: 1080px;"><div class="permanentAnimWrapper permanentAnimation-528408909" style="transform-origin: 0px 0px;"><div class="backgroundWrapper" id="animation-528408909" pageanimationduration="0" style="width: 1920px; height: 1080px;"><div class="background" style="background-color: rgb(255, 255, 255);"></div></div></div><div class="permanentAnimWrapper permanentAnimation-528412559" style="transform-origin: 1759.13px 335.015px;"><div class="mediaWrapperImage" id="animation-528412559" pageanimationduration="0" style="position: absolute; width: 606.27px; height: 768.03px; transform: translate(1456px, -49px) rotate(4.44deg); opacity: 0.18; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip"><div style="position: absolute; width: 606.27px; height: 768.04px; transform: translate(0.000387075px, 0.00498499px) scale(1, 1);"><img src="assets/4d412d2b5af4c5e25bf9b9b0cfbb7890.jpg" class="media" style="filter: url(&quot;#filter_id-528412559&quot;);"> <div><svg viewBox="0 0 606.27 768.03" width="606.27" height="768.03" style="position: absolute; pointer-events: none; overflow: visible;"><defs><filter id="filter_id-528412559" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">         <feGaussianBlur stdDeviation="7.68"></feGaussianBlur>                     </filter></defs></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-528412620" style="transform-origin: 263.2px 719.22px;"><div class="mediaWrapperImage" id="animation-528412620" pageanimationduration="0" style="position: absolute; width: 1380.4px; height: 1380.44px; transform: translate(-427px, 29px) rotate(0deg); opacity: 0.2; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip"><div style="position: absolute; width: 1380.4px; height: 1380.44px; transform: translate(0.01px, 0.01px) scale(1, 1);"><img src="assets/7fde39f0555d36f8d1b970a691642906.jpg" class="media" style="filter: url(&quot;#filter_id-528412620&quot;);"> <div><svg viewBox="0 0 1380.4 1380.44" width="1380.4" height="1380.44" style="position: absolute; pointer-events: none; overflow: visible;"><defs><filter id="filter_id-528412620" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">         <feGaussianBlur stdDeviation="3.84"></feGaussianBlur>                     </filter></defs></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-528409373" style="transform-origin: 960.005px 46.96px;"><div class="font-editor-container" id="animation-528409373" pageanimationduration="0" style="position: absolute; width: 1919.99px; height: 93.92px; transform: translate(0.01px, 0px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528409373" class="flyvi-figure sticker-shadow figure-square" style="color: rgb(0, 0, 0); display: inline-block; font-size: 75px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-3515b8fa-803c-4b7b-a30b-6f6d18d54593);"> <br> </span></p></div>  <div class="figure-wrapper" style="position: absolute; z-index: -1; color: rgb(201, 53, 53); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="9.59995" stroke="#00000000" stroke-linecap="butt" style="overflow: visible;"> <g><rect x="0" y="0" width="100%" height="100%" rx="0" ry="0" fill="#C93535FF"></rect></g></svg></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528409433" style="transform-origin: 311.7px 50.98px;"><div class="font-editor-container" id="animation-528409433" pageanimationduration="0" style="position: absolute; width: 623.4px; height: 43px; transform: translate(0px, 28.98px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528409433" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(255, 255, 255); display: inline-block; font-size: 36.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: contents;"><p><span class="lastInserted-new-9fc81e0d-f49b-49d2-ad1d-d013e541a146" style="font-family: Corvetta, var(--font-9fc81e0d-f49b-49d2-ad1d-d013e541a146);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;font-weight: 100;">О празднике "Новый Год"</span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528409540" style="transform-origin: 981.73px 91.83px;"><div id="animation-528409540" pageanimationduration="0" style="position: absolute; width: 1963.46px; height: 4.34px; transform: translate(0px, 89.66px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important; overflow: visible;"><div class="path-wrapper"><svg width="10px" height="10px" class="line-svg media"><g><path d="M 0 4.34 L 1963.46 0 " fill="none" stroke="#000000" stroke-width="3.84" stroke-dasharray="" stroke-linecap="butt"></path> <path d="" fill="none" stroke="#000000" stroke-width="3.84" stroke-linecap="butt" pointer-events="auto"></path> <path d="" fill="none" stroke="#000000" stroke-width="3.84" stroke-linecap="butt" pointer-events="auto"></path>  </g></svg></div></div></div><div class="permanentAnimWrapper permanentAnimation-528409678" style="transform-origin: 1128.32px 198.22px;"><div id="animation-528409678" pageanimationduration="0" style="position: absolute; width: 2256.64px; height: 296.44px; transform: translate(0px, 50px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important; overflow: visible;"><div class="path-wrapper"><svg width="10px" height="10px" class="line-svg media"><g><path d="M 0 51.53 Q 148 148.52 278.395 78.075 Q 408.79 7.63 528.1 72.795 Q 647.41 137.96 772.525 74.35000000000001 Q 897.64 10.74 1019.375 69.57000000000001 Q 1141.11 128.4 1215.31 115.48 Q 1289.51 102.56 1377.6950000000002 58.14 Q 1465.88 13.72 1579.41 78.255 Q 1692.94 142.79 1840.91 71.395 Q 1988.88 0 1956.1100000000001 148.22 Q 1923.34 296.44 2089.99 257.28999999999996 Q 2256.64 218.14 2164.2749999999996 185.995 Q 2071.91 153.85 2038.475 147.59 Q 2005.04 141.33 2016.1599999999999 101.025 Q 2027.28 60.72 1912.0799999999997 46.36 " fill="none" stroke="#000000" stroke-width="3.84" stroke-dasharray="" stroke-linecap="butt"></path> <path d="" fill="none" stroke="#000000" stroke-width="3.84" stroke-linecap="butt" pointer-events="auto"></path> <path d="" fill="none" stroke="#000000" stroke-width="3.84" stroke-linecap="butt" pointer-events="auto"></path>  </g></svg></div></div></div><div class="permanentAnimWrapper permanentAnimation-528409931" style="transform-origin: 46.195px 136.195px;"><div class="font-editor-container" id="animation-528409931" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(33px, 123px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528409931" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-a44e53ed-ef58-4c2c-a7c5-d2e9600ee859);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(255, 10, 10); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FF0A0AFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410018" style="transform-origin: 137.195px 162.195px;"><div class="font-editor-container" id="animation-528410018" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(124px, 149px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410018" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-57e62aa9-6553-43d4-b345-b5a4fd4884fc);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(255, 113, 3); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FF7103FF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410037" style="transform-origin: 234.195px 147.195px;"><div class="font-editor-container" id="animation-528410037" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(221px, 134px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410037" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-33088e0a-3397-4571-8dd1-a991dc127210);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(255, 242, 1); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FFF201FF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410111" style="transform-origin: 315.195px 121.195px;"><div class="font-editor-container" id="animation-528410111" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(302px, 108px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410111" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-fa6ab28f-f9fd-438e-961e-89318e00ef0a);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(28, 255, 30); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#1CFF1EFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410148" style="transform-origin: 512.195px 121.195px;"><div class="font-editor-container" id="animation-528410148" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(499px, 108px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410148" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-9124bb26-5b75-429e-b8b9-37217473c214);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(30, 255, 252); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#1EFFFCFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410151" style="transform-origin: 610.195px 147.195px;"><div class="font-editor-container" id="animation-528410151" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(597px, 134px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410151" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-85567421-65cd-4df1-ad3f-df9b5138a1fe);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(29, 31, 255); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#1D1FFFFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410189" style="transform-origin: 713.195px 147.195px;"><div class="font-editor-container" id="animation-528410189" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(700px, 134px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410189" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-0c052584-b8da-478b-9f49-2235de8cbe3b);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(181, 32, 255); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#B520FFFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410220" style="transform-origin: 798.195px 121.195px;"><div class="font-editor-container" id="animation-528410220" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(785px, 108px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410220" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-22d42b10-00ab-4087-ab97-cd4d0fa4c3e4);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(255, 10, 10); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FF0A0AFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410257" style="transform-origin: 1028.19px 121.195px;"><div class="font-editor-container" id="animation-528410257" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1015px, 108px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410257" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-326199d0-81be-4f08-8659-1a2b0b04e1ed);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(255, 83, 0); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FF5300FF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410260" style="transform-origin: 1134.19px 162.195px;"><div class="font-editor-container" id="animation-528410260" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1121px, 149px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410260" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-669f34ec-803a-403a-9921-145c7cf74571);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(247, 255, 0); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#F7FF00FF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410263" style="transform-origin: 1252.19px 162.195px;"><div class="font-editor-container" id="animation-528410263" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1239px, 149px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410263" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-f30db0c8-a15b-473d-a02e-3dd02adfc7ce);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(24, 255, 13); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#18FF0DFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410480" style="transform-origin: 1347.19px 124.195px;"><div class="font-editor-container" id="animation-528410480" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1334px, 111px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410480" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-9e71374c-5ee0-4e02-a3e5-a44700798103);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(18, 252, 255); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#12FCFFFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410536" style="transform-origin: 1550.19px 110.195px;"><div class="font-editor-container" id="animation-528410536" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1537px, 97px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410536" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-a7fcaee1-3a12-493e-b9fb-05bea95c960a);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(0, 51, 255); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#0033FFFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410537" style="transform-origin: 1634.19px 150.195px;"><div class="font-editor-container" id="animation-528410537" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1621px, 137px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410537" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-5ee4ad26-56f3-4e7b-a2b7-9133a0cf5551);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(254, 0, 255); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FE00FFFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410538" style="transform-origin: 1759.19px 150.195px;"><div class="font-editor-container" id="animation-528410538" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1746px, 137px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410538" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-6d555a28-ed9c-44bd-83e7-75056f3a2868);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(255, 10, 10); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FF0A0AFF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528410539" style="transform-origin: 1857.19px 110.195px;"><div class="font-editor-container" id="animation-528410539" pageanimationduration="0" style="position: absolute; width: 26.39px; height: 26.39px; transform: translate(1844px, 97px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div class="sticker-wrapper media"><div id="font-editor-preview-528410539" class="flyvi-figure sticker-shadow figure-circle" style="color: rgb(0, 0, 0); display: inline-block; font-size: 3.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-f7ab0578-7343-4d99-9af7-ef0c49479fba);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; color: rgb(255, 112, 2); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#000000FF" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54" fill="#FF7002FF">
+<rect x="0.46106" width="53.4389" height="53.4389" rx="26.7194"></rect>
+</svg></div> </div></div></div><div class="permanentAnimWrapper permanentAnimation-528411150" style="transform-origin: 951.7px 256.985px;"><div class="font-editor-container" id="animation-528411150" pageanimationduration="0" style="position: absolute; width: 1784.6px; height: 103px; transform: translate(59.4px, 212.99px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528411150" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(51, 51, 51); display: inline-block; font-size: 36.8px; line-height: 1.4; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: block; width: 100%; box-sizing: content-box; margin: 0px; padding: 0px; filter: blur(0em);"><p><span class="lastInserted-new-ce1d78e9-a2fb-4db4-9707-c9c9866c31c6" style="font-family: Corvetta, var(--font-ce1d78e9-a2fb-4db4-9707-c9c9866c31c6), 'Roboto';color: #333333FF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">Новый год — это волшебная ночь, когда старый год уходит, унося с собой печали, а новый вступает на порог, полный надежд и чудес.</span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528411305" style="transform-origin: 1759.1px 46.5px;"><div class="font-editor-container" id="animation-528411305" pageanimationduration="0" style="position: absolute; width: 320.2px; height: 47px; transform: translate(1599px, 23px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528411305" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(255, 255, 255); display: inline-block; font-size: 39.2px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: block; width: 100%; box-sizing: content-box; margin: 0px; padding: 0px; filter: blur(0.0333333em);"><p><span class="" style="font-family: Corvetta, var(--font-0dffa76f-b6e1-40e6-828a-dc575e541b73);color: #FFFFFFFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">к диплому</span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528411894" style="transform-origin: 947.93px 329.305px;"><div id="animation-528411894" pageanimationduration="0" style="position: absolute; width: 1693.12px; height: 0.01px; transform: translate(101.37px, 329.3px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important; overflow: visible;"><div class="path-wrapper"><svg width="10px" height="10px" class="line-svg media"><g><path d="M 0 0 L 1693.12 0.01 " fill="none" stroke="#000000" stroke-width="3.84" stroke-dasharray="3.84, 3.84" stroke-linecap="butt"></path> <path d="" fill="none" stroke="#000000" stroke-width="3.84" stroke-linecap="butt" pointer-events="auto"></path> <path d="" fill="none" stroke="#000000" stroke-width="3.84" stroke-linecap="butt" pointer-events="auto"></path>  </g></svg></div></div></div><div class="permanentAnimWrapper permanentAnimation-528411904" style="transform-origin: 381.82px 411.5px;"><div class="font-editor-container" id="animation-528411904" pageanimationduration="0" style="position: absolute; width: 645.64px; height: 101px; transform: translate(59px, 361px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528411904" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(18, 54, 15); display: inline-block; font-size: 33.6px; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: contents;"><p><span style="font-family: Corvetta, var(--font-0aa1dd7b-f57f-4430-a52b-bcfc33b0381e);color: #12360FFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">Когда начали праздновать Новый год?</span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528412018" style="transform-origin: 385.7px 690px;"><div class="font-editor-container" id="animation-528412018" pageanimationduration="0" style="position: absolute; width: 705.4px; height: 388px; transform: translate(33px, 496px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528412018" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(0, 0, 0); display: inline-block; font-size: 29.2px; line-height: 1.9; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: contents;"><p><span style="font-family: Corvetta, var(--font-1686f7eb-fef8-414e-92ef-4473c442be86);color: #000000FF;">Самые ранние следы находят в Месопотамии примерно за </span><span style="font-family: Corvetta, var(--font-1686f7eb-fef8-414e-92ef-4473c442be86);color: #000000FF;font-weight: 400;text-decoration: underline;">3 тысячи лет до нашей эры.</span><span style="font-family: Corvetta, var(--font-1686f7eb-fef8-414e-92ef-4473c442be86);color: #000000FF;"> Там отмечали весеннее пробуждение природы: </span><span class="lastInserted-new-1686f7eb-fef8-414e-92ef-4473c442be86" style="font-family: Corvetta, var(--font-1686f7eb-fef8-414e-92ef-4473c442be86);color: #000000FF;text-decoration: underline;">вавилоняне связывали начало года с днём весеннего равноденствия и устраивали фестиваль Акиту.</span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528412332" style="transform-origin: 705.205px 400px;"><div class="font-editor-container" id="animation-528412332" pageanimationduration="0" style="position: absolute; width: 34.41px; height: 47px; transform: translate(688px, 364px) rotate(10.3deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528412332" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(27, 74, 15); display: inline-block; font-size: 39px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: contents;"><p><span class="lastInserted-new-ce6d5959-8192-47d0-9206-a91640a4dcbd" style="font-family: Corvetta, var(--font-ce6d5959-8192-47d0-9206-a91640a4dcbd);color: #1B4A0FFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">?</span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528412346" style="transform-origin: 67.28px 422.5px;"><div class="font-editor-container" id="animation-528412346" pageanimationduration="0" style="position: absolute; width: 28.56px; height: 35px; transform: translate(53px, 405px) rotate(10.3deg) scale(-1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528412346" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(27, 74, 15); display: inline-block; font-size: 29.3px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: contents;"><p><span class="lastInserted-new-ce6d5959-8192-47d0-9206-a91640a4dcbd" style="font-family: Corvetta, var(--font-0cd2d422-e580-4189-be10-6decfdb368da);color: #1B4A0FFF;background-image: none;-webkit-background-clip: unset;-webkit-text-fill-color: unset;">?</span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528412765" style="transform-origin: 1841.7px 417.63px;"><div class="font-editor-container" id="animation-528412765" pageanimationduration="0" style="position: absolute; width: 19.53px; height: 27px; transform: translate(1831.93px, 404.13px) rotate(6.4deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"> <div id="font-editor-preview-528412765" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(27, 74, 15); display: inline-block; font-size: 22.4px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Corvetta, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><div style="display: contents;"><p><span style="font-family: Corvetta, var(--font-513a55bf-630a-42dd-bb4f-229b60e0304f);color: #1B4A0FFF;"><br></span></p></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-528412870" style="transform-origin: 1455.63px 611.6px;"><div id="animation-528412870" pageanimationduration="0" style="position: absolute; width: 829.27px; height: 525.2px; transform: translate(1041px, 349px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><table width="829.27" cellspacing="0" class="table-decor media" style="max-width: 829.27px; border-collapse: collapse;"><tbody><tr id="row-528412870-0" class="table-row" style="height: 101.297px;"><td id="table-data-528412870-0-0" colspan="3" rowspan="1" data-col="0" data-row="0" class="table-data" style="vertical-align: middle; width: 276.42px; height: 101.297px; background: padding-box rgb(201, 53, 53); border-width: 3px; border-style: solid; border-color: rgb(208, 21, 255); padding: 5.4px;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 12.1px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto, 'Roboto';color: #000000FF;"><br></span></p></div></td><td id="table-data-528412870-0-1" colspan="1" rowspan="1" data-col="1" data-row="0" class="table-data" style="vertical-align: middle; width: 276.42px; height: 101.297px; background: padding-box rgb(208, 21, 255); border-width: 3px; border-style: solid; border-color: rgb(208, 21, 255); padding: 5.4px; display: none;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 12.1px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;"><br></span></p></div></td><td id="table-data-528412870-0-2" colspan="1" rowspan="1" data-col="2" data-row="0" class="table-data" style="vertical-align: middle; width: 276.42px; height: 101.297px; background: padding-box rgb(208, 21, 255); border-width: 3px; border-style: solid; border-color: rgb(208, 21, 255); padding: 5.4px; display: none;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 12.1px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;"><br></span></p></div></td></tr><tr id="row-528412870-1" class="table-row" style="height: 293.103px;"><td id="table-data-528412870-1-0" colspan="1" rowspan="1" data-col="0" data-row="1" class="table-data" style="vertical-align: middle; width: 276.42px; height: 293.103px; background: padding-box white; border-width: 3px; border-style: solid; border-color: rgb(89, 25, 195); padding: 5.4px;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 12.1px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;"><br></span></p></div></td><td id="table-data-528412870-1-1" colspan="1" rowspan="1" data-col="1" data-row="1" class="table-data" style="vertical-align: middle; width: 276.42px; height: 293.103px; background: padding-box white; border-width: 3px; border-style: solid; border-color: rgb(89, 25, 195); padding: 5.4px;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 12.1px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;"><br></span></p></div></td><td id="table-data-528412870-1-2" colspan="1" rowspan="1" data-col="2" data-row="1" class="table-data" style="vertical-align: middle; width: 276.42px; height: 293.103px; background: padding-box white; border-width: 3px; border-style: solid; border-color: rgb(89, 25, 195); padding: 5.4px;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 12.1px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;"><br></span></p></div></td></tr><tr id="row-528412870-2" class="table-row" style="height: 130.8px;"><td id="table-data-528412870-2-0" colspan="1" rowspan="1" data-col="0" data-row="2" class="table-data" style="vertical-align: middle; width: 276.42px; height: 130.8px; background: padding-box white; border-width: 3px; border-style: solid; border-color: rgb(89, 25, 195); padding: 5.4px;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 40px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;">1 елка</span></p><p><span style="font-family: Roboto;color: #000000FF;">500</span></p></div></td><td id="table-data-528412870-2-1" colspan="1" rowspan="1" data-col="1" data-row="2" class="table-data" style="vertical-align: middle; width: 276.42px; height: 130.8px; background: padding-box white; border-width: 3px; border-style: solid; border-color: rgb(89, 25, 195); padding: 5.4px;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 40px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;">2 елки</span></p><p><span style="font-family: Roboto;color: #000000FF;">900</span></p></div></td><td id="table-data-528412870-2-2" colspan="1" rowspan="1" data-col="2" data-row="2" class="table-data" style="vertical-align: middle; width: 276.42px; height: 130.8px; background: padding-box white; border-width: 3px; border-style: solid; border-color: rgb(89, 25, 195); padding: 5.4px;"><div data-inner-padding="5.4" class="flyvi-text table-text" style="font-family: Roboto, &quot;Times New Roman&quot;, Times, serif; font-size: 40px; background: transparent; line-height: 1.5; text-align: center; letter-spacing: 0px; opacity: 1; box-sizing: content-box; word-break: break-word; --export-scale: 1;"><p><span style="font-family: Roboto;color: #000000FF;">3 елки</span></p><p><span style="font-family: Roboto;color: #000000FF;">2000</span></p></div></td></tr></tbody></table></div></div><div class="permanentAnimWrapper permanentAnimation-528416714" style="transform-origin: 1179.85px 600.845px;"><div class="mediaWrapperImage" id="animation-528416714" pageanimationduration="0" style="position: absolute; width: 277.7px; height: 277.69px; transform: translate(1041px, 462px) rotate(0deg); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip"><div style="position: absolute; width: 277.7px; height: 277.69px; transform: translate(0px, 0px) scale(1, 1);"><img src="assets/21c85a61735f1e8aaf81e6f4f08336d6.jpg" class="media" style="filter: url(&quot;#filter_id-528416714&quot;);"> <div><svg viewBox="0 0 277.7 277.69000000000005" width="277.7" height="277.69000000000005" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-528416723" style="transform-origin: 1455.85px 600.845px;"><div class="mediaWrapperImage" id="animation-528416723" pageanimationduration="0" style="position: absolute; width: 277.7px; height: 277.69px; transform: translate(1317px, 462px) rotate(0deg); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip"><div style="position: absolute; width: 277.7px; height: 277.69px; transform: translate(0px, 0px) scale(1, 1);"><img src="assets/21c85a61735f1e8aaf81e6f4f08336d6.jpg" class="media" style="filter: url(&quot;#filter_id-528416723&quot;);"> <div><svg viewBox="0 0 277.7 277.69000000000005" width="277.7" height="277.69000000000005" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-528416726" style="transform-origin: 1730.85px 600.845px;"><div class="mediaWrapperImage" id="animation-528416726" pageanimationduration="0" style="position: absolute; width: 277.7px; height: 277.69px; transform: translate(1592px, 462px) rotate(0deg); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip"><div style="position: absolute; width: 277.7px; height: 277.69px; transform: translate(0px, 0px) scale(1, 1);"><img src="assets/21c85a61735f1e8aaf81e6f4f08336d6.jpg" class="media" style="filter: url(&quot;#filter_id-528416726&quot;);"> <div><svg viewBox="0 0 277.7 277.69000000000005" width="277.7" height="277.69000000000005" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div> </div></div></div> <div class="overlayWrapper" style="width: 1920px; height: 1080px;"></div></div> <div id="watermark" class="flyvi-watermark-canvas"><div class="flyvi-watermark-logo"><img src="assets/126bca795799b8d07590bc5c435af549.svg" alt="watermark"></div></div></div></div>  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
